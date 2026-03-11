@@ -180,7 +180,7 @@ export default function LittleChef() {
       mr.ondataavailable = (e) => { if (e.data.size > 0) audioChunksRef.current.push(e.data); };
       mr.onstop = async () => {
         stream.getTracks().forEach(t => t.stop());
-        const blob = new Blob(audioChunksRef.current, { type: "audio/webm" });
+        // audio blob ready (transcription requires backend)
         // Convert audio to text via a simple prompt approach
         // Since we can't use Whisper directly, we'll use a fallback
         setChatInput("🎤 [Voice message recorded — type your question or try again]");
